@@ -1,16 +1,33 @@
-"durable_objects": {
-  "bindings": [
-    { "name": "Chat", "class_name": "Chat" },
-    { "name": "G", "class_name": "g" }
-  ]
-},
-"migrations": [
-  {
-    "tag": "v1",
-    "new_sqlite_classes": ["Chat"]
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-chat-agent",
+  "main": "src/server.ts",
+  "compatibility_date": "2025-08-03",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "ai": {
+    "binding": "AI"
   },
-  {
-    "tag": "v2",
-    "new_sqlite_classes": ["g"]
-  }
-]
+
+  "assets": {
+    "directory": "public"
+  },
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "Chat", "class_name": "Chat" },
+      { "name": "G", "class_name": "g" }
+    ]
+  },
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["Chat"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["g"]
+    }
+  ]
+}
